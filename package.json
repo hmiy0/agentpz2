@@ -1,0 +1,1 @@
+{"name":"motorika-yandex","version":"1.0.0","private":true,"type":"module","engines":{"node":">=22"},"scripts":{"test":"node --test"},"dependencies":{"@ydbjs/auth":"6.3.1","@ydbjs/core":"6.3.1","@ydbjs/query":"6.3.0"}}

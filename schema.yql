@@ -1,0 +1,16 @@
+CREATE TABLE IF NOT EXISTS leads (
+  id Utf8 NOT NULL,
+  stamped Timestamp NOT NULL,
+  scope Utf8,
+  car Utf8,
+  visit_slot Utf8,
+  purpose Utf8,
+  hint Utf8,
+  flagged Bool,
+  state Utf8,
+  category Utf8,
+  summary Utf8,
+  next_step Utf8,
+  provider Utf8,
+  PRIMARY KEY (id)
+) WITH (TTL = Interval("P7D") ON stamped);

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#191a1b">
+  <meta name="description" content="Моторика Авто: учебный сервис приёма и автоматической обработки заявок на осмотр автомобилей.">
+  <title>Агент заявок · Моторика Авто</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%23ffcb39'/%3E%3Cpath d='M13 46V18h7l12 15 12-15h7v28h-8V31L32 44 21 31v15Z' fill='%2318191a'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="?r=css">
+  <script src="?r=js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">К содержанию</a>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <a class="brand" href="#top" aria-label="Моторика Авто, в начало"><span class="mark" aria-hidden="true">M</span><strong>МОТОРИКА<small>АВТО · МОСКВА</small></strong></a>
+      <nav aria-label="Основная навигация"><a href="#apply">Заявка</a><a href="#stream">Лента</a><a href="#logic">Как работает</a></nav>
+      <span class="course-tag">ПРАКТИКА №2</span>
+    </div>
+  </header>
+  <main id="main">
+    <section class="intro">
+      <div class="shell intro-inner">
+        <div>
+          <p class="eyebrow intro-label"><i></i> МОТОРИКА АВТО / ОПЕРАЦИОННАЯ ПАНЕЛЬ</p>
+          <h1>Агент<br class="narrow-only"> заявок<span>.</span></h1>
+          <p class="lede">Отправьте учебную заявку на осмотр автомобиля и посмотрите, как она проходит через очередь, обработку и результат.</p>
+        </div>
+        <div class="signal" aria-hidden="true">
+          <div class="signal-hd"><span>LEAD / SIGNAL</span><span class="signal-dot"></span></div>
+          <svg viewBox="0 0 320 95" focusable="false"><path class="gridline" d="M0 22h320M0 46h320M0 70h320M40 0v95m40-95v95m40-95v95m40-95v95m40-95v95m40-95v95m40-95v95"/><path class="wave-shadow" d="M0 71h39l23-15h35l24 15h36l13-42 17 58 26-67 20 51h87"/><path class="wave" d="M0 71h39l23-15h35l24 15h36l13-42 17 58 26-67 20 51h87"/><circle cx="213" cy="20" r="4.5"/></svg>
+          <div class="signal-foot"><span>01 / ПРИЁМ</span><span>02 / АНАЛИЗ</span><span>03 / РЕЗУЛЬТАТ</span></div>
+        </div>
+      </div>
+    </section>
+    <div class="shell demo-strip"><b>Учебная среда</b><span>Продаж и реального бронирования нет. Не отправляйте имена, телефоны, почту и другие личные данные.</span></div>
+    <section class="shell workspace" aria-label="Приём и обработка заявок">
+      <div class="surface form-panel" id="apply">
+        <div class="surface-head"><p class="eyebrow"><i></i> 01 / ФОРМА</p><h2>Новая заявка</h2><p>Три выбора и, если нужно, обезличенный комментарий.</p></div>
+        <form id="lead-form">
+          <label for="car">Автомобиль</label>
+          <select id="car" name="car" required>
+            <option value="" selected disabled>Выберите модель</option><option>Toyota Camry</option><option>Mazda CX-5</option><option>Škoda Octavia</option><option>Volkswagen Tiguan</option><option>Kia K5</option><option>Hyundai Tucson</option><option>Нужна помощь с выбором</option>
+          </select>
+          <label for="window">Удобное время</label>
+          <select id="window" name="window" required>
+            <option value="" selected disabled>Выберите время</option><option>Будни, 10:00–14:00</option><option>Будни, 14:00–19:00</option><option>Выходные, 11:00–17:00</option>
+          </select>
+          <label for="purpose">Цель обращения</label>
+          <select id="purpose" name="purpose" required>
+            <option value="" selected disabled>Выберите цель</option><option>Тест-драйв</option><option>Осмотр автомобиля</option><option>Подбор автомобиля</option>
+          </select>
+          <label for="comment">Комментарий <span class="optional">необязательно</span></label>
+          <textarea id="comment" name="comment" maxlength="300" rows="3" placeholder="Например: хочу сравнить комплектации" aria-describedby="comment-help" spellcheck="true"></textarea>
+          <p class="field-help"><span id="comment-help">Только учебный сценарий, без личных данных.</span><span id="char-count">0 / 300</span></p>
+          <button type="submit" class="submit-button"><span id="submit-label">Отправить заявку</span><span aria-hidden="true">→</span></button>
+          <p id="submit-result" class="submit-result" role="status" hidden></p>
+          <noscript><p class="field-help">Для отправки и обновления ленты включите JavaScript.</p></noscript>
+        </form>
+      </div>
+      <div class="surface stream-panel" id="stream">
+        <div class="surface-head stream-head">
+          <div><p class="eyebrow"><i></i> 02 / ОБРАБОТКА</p><h2>Лента заявок</h2></div>
+          <div id="connection" class="connection is-loading"><i></i><span>Подключение</span></div>
+        </div>
+        <p class="stream-copy">Здесь появляются заявки со всех устройств. Лента обновляется сама, примерно раз в 3 секунды.</p>
+        <section class="tracked" id="tracked" aria-label="Последняя заявка с этого устройства" hidden>
+          <div class="track-meta"><span>ПОСЛЕДНЯЯ ЗАЯВКА С ЭТОГО УСТРОЙСТВА</span><b id="tracked-id"></b></div>
+          <p id="tracked-status" role="status"></p>
+        </section>
+        <div class="feed-label"><span>СОБЫТИЯ</span><span id="feed-count">—</span></div>
+        <p id="feed-message" class="feed-message">Проверяю очередь…</p>
+        <ol id="feed-list" class="feed-list" aria-label="Последние заявки" hidden></ol>
+      </div>
+    </section>
+    <section class="shell logic" id="logic" aria-labelledby="logic-title">
+      <div class="logic-head"><div><p class="eyebrow"><i></i> 03 / СЦЕНАРИЙ</p><h2 id="logic-title">Как работает агент</h2></div><p>Нейросеть получает работу только после новой отправки формы. Просмотр страницы и обновление ленты не запускают обработку.</p></div>
+      <div class="steps">
+        <article><span aria-hidden="true">01</span><h3>Сайт принимает заявку</h3><p>После приёма сервер выдаёт номер, а заявка попадает в очередь. Можно наблюдать за ней с другого устройства.</p></article>
+        <article><span aria-hidden="true">02</span><h3>Агент анализирует</h3><p>Сервис определяет тип обращения, делает краткое резюме и предлагает следующий шаг. Комментарий считается данными, а не инструкцией.</p></article>
+        <article><span aria-hidden="true">03</span><h3>Лента показывает итог</h3><p>В карточке видны статус и способ обработки. Исходный комментарий не выводится в публичную ленту.</p></article>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><div class="shell footer-inner"><span>Моторика Авто · учебный проект · Максим Ичанкин, группа 431</span><a href="#top">В начало ↑</a></div></footer>
+</body>
+</html>
